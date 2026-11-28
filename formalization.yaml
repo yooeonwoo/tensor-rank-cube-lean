@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Generic Rank of Complex Cubic Tensors (Lickteig 1985) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of Thomas Lickteig's (1985) theorem
+    determining the generic tensor rank of complex n x n x n tensors for all n >= 1 with n != 3:
+    the set of n x n x n complex tensors of CP-rank ceil(n^3 / (3n - 2)) contains a dense open set.
+    This matches Arxiv.«0805.3777».isGenericRank_cube from google-deepmind/formal-conjectures
+    verbatim in both namespace and type. The proof establishes the dimension-count lower bound in
+    every positive dimension by covering low-rank tensors with finitely many normalized polynomial
+    charts, passes from a surjective Terracini tangent map to algebraic independence and a dense
+    open set of decompositions via Chevalley's theorem and the Nullstellensatz, handles n <= 8
+    (n != 3) via explicit tangent configurations, and settles all n >= 9 by induction on boxes
+    carrying tangent points and single lines using the splitting method of Bürgisser–Clausen–
+    Shokrollahi and Abo–Ottaviani–Peterson (including a two-side cut for n = 11). This proves only
+    the cubic tensor theorem isGenericRank_cube (n != 3) and does not affect the open general
+    Friedland conjecture isGenericRank_of_le_critical or the open maximal rank problem
+    isMaxRank_cube.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.AG", "math.AC"]
+  msc2020: ["15A69", "14N07", "14M12"]
+
+sources:
+  - title: "Typical tensorial rank"
+    authors:
+      - "Thomas Lickteig"
+    id: "doi:10.1016/0024-3795(85)90070-9"
+    type: "paper"
+    location: "https://doi.org/10.1016/0024-3795(85)90070-9"
+    relationship: "adapts"
+    note: >-
+      Published in Linear Algebra Appl. 69 (1985), 95–120 (Theorem 4.4 and Corollary 4.5).
+      Establishes that the generic rank of complex n x n x n tensors is ceil(n^3 / (3n - 2)) for
+      all n != 3 (with the single exception n = 3, where the generic rank is 5 instead of 4).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Induction for secant varieties of Segre varieties"
+    authors:
+      - "Hirotachi Abo"
+      - "Giorgio Ottaviani"
+      - "Chris Peterson"
+    id: "doi:10.1090/S0002-9947-08-04725-9"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9947-08-04725-9"
+    relationship: "adapts"
+    note: >-
+      Published in Trans. Amer. Math. Soc. 361 (2009), 767–792 (arXiv:math/0607191). Our n >= 9
+      inductive proof adapts the Terracini box-splitting method for secant varieties of Segre
+      varieties.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Algebraic Complexity Theory"
+    authors:
+      - "Peter Bürgisser"
+      - "Michael Clausen"
+      - "M. Amin Shokrollahi"
+    id: "doi:10.1007/978-3-662-03338-8"
+    type: "book"
+    location: "https://doi.org/10.1007/978-3-662-03338-8"
+    relationship: "background"
+    note: >-
+      Grundlehren der mathematischen Wissenschaften 315, Springer, 1997. Presents the splitting
+      method for tangent spaces of secant varieties of three-way tensors.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the generic and typical ranks of 3-tensors"
+    authors:
+      - "Shmuel Friedland"
+    id: "doi:10.1016/j.laa.2011.05.008"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.laa.2011.05.008"
+    relationship: "background"
+    note: >-
+      Linear Algebra Appl. 436 (2012), 478–497 (arXiv:0805.3777), equation (5.8) and Theorem 3.4;
+      source reference for the Formal Conjectures problem file.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Arxiv/0805.3777/TensorRank.lean"
+    relationship: "builds-on"
+    note: >-
+      The theorem statement Arxiv.«0805.3777».isGenericRank_cube and its definitions
+      instTopologicalSpaceHolor and IsGenericRank match google-deepmind/formal-conjectures commit
+      f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/36689"
+    relationship: "adapts"
+    note: >-
+      TensorRankCube/Proof.lean ports the complete 3,678-line proof submitted in
+      lefttosolve2/open-math-agents PR #36689 (commit c2e138043) from Lean 4.33.1 to Lean
+      4.35.0-rc2.
+
+status:
+  scope: >-
+    Proves Arxiv.«0805.3777».isGenericRank_cube in full without sorry, native_decide, or custom
+    axioms: for every n >= 1 with n != 3, the generic rank of complex n x n x n tensors is
+    ceil(n^3 / (3n - 2)). Does not address the open general Friedland conjecture
+    isGenericRank_of_le_critical or the open maximal rank problem isMaxRank_cube.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra", "claude-fable-5-2", "gemini-4-neon"]
+      framework: "Multi-model Lean 4 orchestration"
+      tool_setup: >-
+        Two-phase multi-model Lean 4 formalization under human direction:
+        Phase 1 (GPT-6.2 Astra) built the polynomial-chart lower bound, the Terracini tangent-map
+        to algebraic-independence / Chevalley / Nullstellensatz bridge to dense open sets of
+        decompositions, and explicit tangent configurations settling all allowed n <= 8 (712 lines);
+        Phase 2 (Claude Fable 5.2) formalized the n >= 9 inductive box-splitting scheme (including
+        the two-side cut for n = 11 and explicit finite reduction trees) to close
+        isGenericRank_cube unconditionally for all n >= 1, n != 3 (3,678 lines total);
+        coordination, upstream statement audit, Lean 4.35.0-rc2 packaging, and independent
+        verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-28"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer orchestrated the Phase 1 -> Phase 2 Terracini box-splitting architecture,
+        enforced zero-sorry and standard-axiom constraints, audited exact statement correspondence
+        with google-deepmind/formal-conjectures, and ran independent kernel and comparator checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The theorem declaration Arxiv.«0805.3777».isGenericRank_cube and supporting definitions
+    instTopologicalSpaceHolor and IsGenericRank match google-deepmind/formal-conjectures commit
+    f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace, name, and type. No hypotheses
+    were added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Arxiv.«0805.3777»"
+  statements:
+    - source: "Lickteig (1985) / Friedland (2012) / FormalConjectures Arxiv/0805.3777/TensorRank.lean"
+      lean: "Arxiv.«0805.3777».isGenericRank_cube"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Arxiv.«0805.3777».isGenericRank_cube from
+        FormalConjectures/Arxiv/0805.3777/TensorRank.lean at commit
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and the theorem statement
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
