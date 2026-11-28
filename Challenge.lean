@@ -34,10 +34,12 @@ This theorem was proved by Thomas Lickteig (*Typical tensorial rank*, Linear Alg
 (1985), 95–120, Theorem 4.4 and Corollary 4.5). The single exception among cubic formats is
 $3 \times 3 \times 3$, whose generic rank is $5$ rather than $\lceil 27 / 7 \rceil = 4$.
 
-This file states `Arxiv.«0805.3777».isGenericRank_cube` (together with `instTopologicalSpaceHolor`
-and `IsGenericRank`) verbatim in namespace, name, and type from `google-deepmind/formal-conjectures`
+This file states `TensorRankCube.isGenericRank_cube` (together with `instTopologicalSpaceHolor`
+and `IsGenericRank`) verbatim in type from `google-deepmind/formal-conjectures`
 (`FormalConjectures/Arxiv/0805.3777/TensorRank.lean` at commit
-`f606af160664c5a10952e9a957b100a1cd45bbeb`).
+`f606af160664c5a10952e9a957b100a1cd45bbeb`), renaming only the guillemet-escaped upstream
+namespace `Arxiv.«0805.3777»` to the canonical Lean identifier `TensorRankCube` for Palomar
+Comparator compatibility.
 
 *References:*
 - T. Lickteig, *Typical tensorial rank*, Linear Algebra Appl. **69** (1985), 95–120,
@@ -51,7 +53,7 @@ and `IsGenericRank`) verbatim in namespace, name, and type from `google-deepmind
   https://doi.org/10.1007/978-3-662-03338-8.
 -/
 
-namespace Arxiv.«0805.3777»
+namespace TensorRankCube
 
 /-- The space of complex tensors of a fixed format, topologised as the finite-dimensional complex
 vector space that it is. -/
@@ -75,4 +77,4 @@ theorem isGenericRank_cube {n : ℕ} (hn : 1 ≤ n) (hn3 : n ≠ 3) :
     IsGenericRank [n, n, n] (n ^ 3 ⌈/⌉ (3 * n - 2)) := by
   sorry
 
-end Arxiv.«0805.3777»
+end TensorRankCube

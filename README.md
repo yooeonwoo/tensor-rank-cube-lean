@@ -10,10 +10,10 @@ A standalone, sorry-free Lean 4 / Mathlib formalization of **Thomas Lickteig's (
 
 ## Theorem Statement
 
-In [`Challenge.lean`](Challenge.lean) and [`Solution.lean`](Solution.lean) (matching `FormalConjectures/Arxiv/0805.3777/TensorRank.lean` verbatim):
+In [`Challenge.lean`](Challenge.lean) and [`Solution.lean`](Solution.lean) (matching `FormalConjectures/Arxiv/0805.3777/TensorRank.lean` verbatim in type, using canonical namespace `TensorRankCube` for Palomar Comparator compatibility):
 
 ```lean
-namespace Arxiv.«0805.3777»
+namespace TensorRankCube
 
 noncomputable scoped instance instTopologicalSpaceHolor {ds : List ℕ} :
     TopologicalSpace (Holor ℂ ds) :=

@@ -27,12 +27,12 @@ import TensorRankCube
 /-!
 # Proved Solution
 
-Supplies a complete, sorry-free Lean 4 proof of `Arxiv.«0805.3777».isGenericRank_cube`
+Supplies a complete, sorry-free Lean 4 proof of `TensorRankCube.isGenericRank_cube`
 matching `Challenge.lean` verbatim and using only the three standard Lean axioms (`propext`,
 `Quot.sound`, `Classical.choice`).
 -/
 
-namespace Arxiv.«0805.3777»
+namespace TensorRankCube
 
 /-- The space of complex tensors of a fixed format, topologised as the finite-dimensional complex
 vector space that it is. -/
@@ -56,4 +56,4 @@ theorem isGenericRank_cube {n : ℕ} (hn : 1 ≤ n) (hn3 : n ≠ 3) :
     IsGenericRank [n, n, n] (n ^ 3 ⌈/⌉ (3 * n - 2)) :=
   TensorRankCube.isGenericRank_cube_proved hn hn3
 
-end Arxiv.«0805.3777»
+end TensorRankCube

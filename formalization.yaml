@@ -140,10 +140,12 @@ automation:
 
 fidelity:
   divergences: >-
-    The theorem declaration Arxiv.«0805.3777».isGenericRank_cube and supporting definitions
-    instTopologicalSpaceHolor and IsGenericRank match google-deepmind/formal-conjectures commit
-    f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace, name, and type. No hypotheses
-    were added, strengthened, or weakened.
+    Only the guillemet-escaped upstream namespace Arxiv.«0805.3777» is renamed to the canonical
+    Lean identifier TensorRankCube so comparator.json uses canonical Lean identifier components.
+    The supporting definitions instTopologicalSpaceHolor and IsGenericRank and the theorem name
+    and type of isGenericRank_cube match google-deepmind/formal-conjectures commit
+    f606af160664c5a10952e9a957b100a1cd45bbeb verbatim. No hypotheses were added, strengthened,
+    or weakened.
 
 review:
   status: "self-assessed"
@@ -155,16 +157,17 @@ review:
     con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
 
 alignment:
-  namespace: "Arxiv.«0805.3777»"
+  namespace: "TensorRankCube"
   statements:
     - source: "Lickteig (1985) / Friedland (2012) / FormalConjectures Arxiv/0805.3777/TensorRank.lean"
-      lean: "Arxiv.«0805.3777».isGenericRank_cube"
+      lean: "TensorRankCube.isGenericRank_cube"
       module: "Solution"
       status: "proved"
       note: >-
-        Exact type signature and declaration name of Arxiv.«0805.3777».isGenericRank_cube from
+        Exact type signature and theorem name of Arxiv.«0805.3777».isGenericRank_cube from
         FormalConjectures/Arxiv/0805.3777/TensorRank.lean at commit
-        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        f606af160664c5a10952e9a957b100a1cd45bbeb (with canonical namespace TensorRankCube for
+        Palomar Comparator compatibility); proved unconditionally using only
         [propext, Quot.sound, Classical.choice].
 
 acknowledgements: >-

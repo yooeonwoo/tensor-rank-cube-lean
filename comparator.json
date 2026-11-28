@@ -2,12 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Arxiv.«0805.3777».isGenericRank_cube"
+    "TensorRankCube.isGenericRank_cube"
   ],
-  "definition_names": [
-    "Arxiv.«0805.3777».instTopologicalSpaceHolor",
-    "Arxiv.«0805.3777».IsGenericRank"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
