@@ -1,5 +1,7 @@
 # Generic Rank of Complex Cubic Tensors (Lickteig 1985) in Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642438.svg)](https://doi.org/10.5281/zenodo.24642438)
+
 A standalone, sorry-free Lean 4 / Mathlib formalization of **Thomas Lickteig's (1985) theorem** on the generic rank of complex $n \times n \times n$ tensors (`Arxiv.«0805.3777».isGenericRank_cube` from `google-deepmind/formal-conjectures`):
 
 > For every $n \ge 1$ with $n \neq 3$, the generic rank of complex $n \times n \times n$ tensors is
