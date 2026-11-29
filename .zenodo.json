@@ -1,0 +1,44 @@
+{
+  "title": "Generic Rank of Complex Cubic Tensors (Lickteig 1985) in Lean 4",
+  "description": "<p>A complete, sorry-free Lean 4 / Mathlib formalization of Thomas Lickteig's (1985) theorem determining the generic tensor rank of complex n x n x n tensors for all n &gt;= 1 with n != 3: the set of n x n x n complex tensors of CP-rank ceil(n^3 / (3n - 2)) contains a dense open set. This matches Arxiv.«0805.3777».isGenericRank_cube from google-deepmind/formal-conjectures verbatim in both namespace and type. The proof establishes the dimension-count lower bound in every positive dimension by covering low-rank tensors with finitely many normalized polynomial charts, passes from a surjective Terracini tangent map to algebraic independence and a dense open set of decompositions via Chevalley's theorem and the Nullstellensatz, handles n &lt;= 8 (n != 3) via explicit tangent configurations, and settles all n &gt;= 9 by induction on boxes carrying tangent points and single lines using the splitting method of Bürgisser–Clausen– Shokrollahi and Abo–Ottaviani–Peterson (including a two-side cut for n = 11). This proves only the cubic tensor theorem isGenericRank_cube (n != 3) and does not affect the open general Friedland conjecture isGenericRank_of_le_critical or the open maximal rank problem isMaxRank_cube.</p>\n<p>Palomar registry record: <a href=\"https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000095&amp;version=1\">PALOMAR-2026-11-28-000095</a> (version 1), registered at source commit <code>bb9f75d97a8fc87fc1c3ac7eac2baff8bc44b2b4</code>. Release v1.0.0 adds only the citation metadata files (.zenodo.json, CITATION.cff) on top of that commit; the Lean sources are unchanged.</p>\n<p>Classification: arXiv math.AG, math.AC; MSC2020 15A69, 14N07, 14M12.</p>\n<p>Sources: Thomas Lickteig, “Typical tensorial rank” (https://doi.org/10.1016/0024-3795(85)90070-9) [adapted]; Hirotachi Abo, Giorgio Ottaviani, Chris Peterson, “Induction for secant varieties of Segre varieties” (https://doi.org/10.1090/S0002-9947-08-04725-9) [adapted]; Peter Bürgisser, Michael Clausen, M. Amin Shokrollahi, “Algebraic Complexity Theory” (https://doi.org/10.1007/978-3-662-03338-8) [background]; Shmuel Friedland, “On the generic and typical ranks of 3-tensors” (https://doi.org/10.1016/j.laa.2011.05.008) [background].</p>\n<p>Developed with AI assistance under human direction; models, tooling and contributor roles are documented in the automation section of formalization.yaml and in the README.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Yoo, Eonwoo",
+      "orcid": "0009-0007-9145-8904"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "formalized mathematics",
+    "tensor rank",
+    "generic rank",
+    "secant varieties"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.1016/0024-3795(85)90070-9",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9947-08-04725-9",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-662-03338-8",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.laa.2011.05.008",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000095&version=1",
+      "relation": "isDescribedBy"
+    }
+  ]
+}

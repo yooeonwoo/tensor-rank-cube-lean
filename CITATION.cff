@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "Generic Rank of Complex Cubic Tensors (Lickteig 1985) in Lean 4"
+authors:
+  - family-names: "Yoo"
+    given-names: "Eonwoo"
+    orcid: "https://orcid.org/0009-0007-9145-8904"
+repository-code: "https://github.com/yooeonwoo/tensor-rank-cube-lean"
+url: "https://github.com/yooeonwoo/tensor-rank-cube-lean"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-11-29"
+identifiers:
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000095&version=1"
+    description: "Palomar registry record PALOMAR-2026-11-28-000095 (version 1)"
+abstract: >-
+  A complete, sorry-free Lean 4 / Mathlib formalization of Thomas Lickteig's
+  (1985) theorem determining the generic tensor rank of complex n x n x n
+  tensors for all n >= 1 with n != 3: the set of n x n x n complex tensors of
+  CP-rank ceil(n^3 / (3n - 2)) contains a dense open set. This matches
+  Arxiv.«0805.3777».isGenericRank_cube from google-deepmind/formal-conjectures
+  verbatim in both namespace and type. The proof establishes the dimension-count
+  lower bound in every positive dimension by covering low-rank tensors with
+  finitely many normalized polynomial charts, passes from a surjective Terracini
+  tangent map to algebraic independence and a dense open set of decompositions
+  via Chevalley's theorem and the Nullstellensatz, handles n <= 8 (n != 3) via
+  explicit tangent configurations, and settles all n >= 9 by induction on boxes
+  carrying tangent points and single lines using the splitting method of
+  Bürgisser–Clausen– Shokrollahi and Abo–Ottaviani–Peterson (including a
+  two-side cut for n = 11). This proves only the cubic tensor theorem
+  isGenericRank_cube (n != 3) and does not affect the open general Friedland
+  conjecture isGenericRank_of_le_critical or the open maximal rank problem
+  isMaxRank_cube.
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "formalized mathematics"
+  - "tensor rank"
+  - "generic rank"
+  - "secant varieties"
